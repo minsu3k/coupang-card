@@ -6,7 +6,7 @@
 <meta name="claude:search" content="쿠팡에서 쓰기 좋은 신용카드를 한 달 쿠팡 지출 기준으로 비교한 휴대폰용 페이지. 슬라이더로 월 사용액을 바꾸면 카드별 연간 순이익 막대가 다시 정렬된다. 카드별 조건, 고르는 순서, 카드사에 물어볼 질문과 출처를 담았다. 카드 혜택 계산기, 피킹률 비교표.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f4f9);--sub:light-dark(#33525f,#a5c6d2);--card:light-dark(#fff,#0d3342);--line:light-dark(#b5d5e0,#24505f);--bar:light-dark(#4d8ba1,#5b9db4);--hot:#ff2e7e;--hotink:light-dark(#b8004c,#ff86b3)}
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f4f9);--sub:light-dark(#33525f,#a5c6d2);--card:light-dark(#fff,#0d3342);--line:light-dark(#b5d5e0,#24505f);--bar:light-dark(#4d8ba1,#5b9db4);--now:light-dark(#9fb4bd,#5a7079);--hot:#ff2e7e;--hotink:light-dark(#b8004c,#ff86b3)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
@@ -26,17 +26,26 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin-block:0;
 .tog{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;line-height:1.4}
 .tog input{width:22px;height:22px;flex:none;accent-color:var(--hot)}
 #bars{margin-top:14px}.row{margin-bottom:13px}.row div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:3px}
-.tr{height:20px}.tr i{display:block;height:100%;min-width:3px;background:var(--bar);transition:width .25s}
-.top .tr i{background:var(--hot)}.top div:first-child{font-weight:700;font-size:18px}
+.tr{height:20px;display:flex}.tr i{display:block;height:100%;background:var(--hot);transition:width .25s}.tr i.now{background:var(--now)}
+.row small{white-space:nowrap}.less .n{color:var(--sub);font-weight:500}
+.top div:first-child{font-weight:700;font-size:18px}
+.cur{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;font-size:15px;line-height:1.4}
+.cur input{font:inherit;font-size:16px;font-weight:700;width:8.5em;flex:none;height:44px;padding:0 10px;text-align:right;color:inherit;background:var(--card);border:1px solid var(--sub);border-radius:0}
+.cur input::placeholder{color:var(--sub);opacity:1}
+.sum{background:var(--card);padding:16px 18px;margin-top:14px}.sum p{margin:0}.sum .big{display:block;font-size:clamp(28px,8vw,38px);line-height:1.25;color:var(--hotink)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:18px;font-size:14px;color:var(--sub)}.key span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;background:var(--k);vertical-align:-1px}
 </style>
 <section>
 <h1>KB Pay를 매번 거치면 와우카드, 번거로우면 더쇼퍼</h1>
-<p>쿠팡에서 한 달에 약 58만 원을 쓰는 기준으로 비교했습니다. 막대는 연회비를 뺀 1년 순이익입니다.</p>
+<p>쿠팡에서 한 달에 약 58만 원을 쓰는 기준으로 비교했습니다. 지금 받는 혜택보다 1년에 얼마를 더 받는지 보여 줍니다. 연회비는 모두 뺀 금액입니다.</p>
 <div class="ctl"><label for="amt">쿠팡 월 사용액</label><span class="n" id="amtv"></span></div>
 <input type="range" id="amt" min="10" max="120" step="1" value="58">
 <label class="tog"><input type="checkbox" id="kb" checked>와우카드는 KB Pay 앱을 거쳐 구매 (1.5% 추가, 종료일 모름)</label>
 <label class="tog"><input type="checkbox" id="met">쿠팡 밖에서도 새 카드로 월 50만 원 이상 쓴다</label>
-<div id="bars" aria-live="polite"></div>
+<div class="cur"><label for="cur">지금 쿠팡에서 한 달에 받는 혜택<br><small>비워 두면 쿠페이 머니 1%로 계산</small></label><input id="cur" type="text" inputmode="numeric" maxlength="9" autocomplete="off"></div>
+<div class="sum" id="sum" aria-live="polite"></div>
+<div class="key"><span style="--k:var(--now)">지금 받는 만큼</span><span style="--k:var(--hot)">더 받는 금액</span></div>
+<div id="bars"></div>
 <small style="display:block">와우 월회비 7,890원 혜택은 확인된 카드만 포함. 더쇼퍼는 네이버페이 15만 원 포함.</small>
 </section>
 
@@ -77,6 +86,7 @@ summary span{text-align:right;font-size:15px;color:var(--sub)}summary h3::after{
 <h2>계산 기준과 미확인 사항</h2>
 <ul style="padding-left:1.2em;margin-block:0">
 <li>한 달 지출이 1년 내내 같고, 쿠팡 결제를 모두 그 카드로 한다고 가정했습니다.</li>
+<li>"지금 받는 혜택"에 적은 금액은 이 기기에만 저장되고 어디에도 보내지 않습니다.</li>
 <li>포인트, 쿠팡캐시, 할인을 모두 1원 = 1원으로 쳤습니다. 신규발급 캐시백은 뺐습니다.</li>
 <li>더쇼퍼는 우리카드 공식 상품 페이지를 찾지 못해 카드 정보 사이트 두 곳을 기준으로 했습니다. 현대 알파벳카드S도 연회비 1만 5천 원짜리는 카드 정보 사이트 기준입니다. 나머지는 카드사 안내를 직접 읽었습니다.</li>
 <li>실적은 매달 같은 금액을 쓴다고 보고 계산했습니다. 신규발급 직후의 실적 면제는 넣지 않았습니다. 할인받은 결제를 실적에서 빼는 카드는 그만큼 빼고 계산했습니다.</li>
@@ -102,17 +112,24 @@ const base=[
 ["현대 알파벳카드S",(c,met)=>(met||c-1e5>=4e5?m(c*.1,c-2e5>=8e5?2e4:1e4):0)*12-15e3],
 ["하나 MOVING LIFE",(c,met)=>(met||c-1e5>=5e5?m(c*.1,1e4)+W*.3:0)*12-2e4],
 ["쿠페이 머니",c=>m(c*.01,1e4)*12]];
+const cur=()=>{const t=$('cur').value.replace(/\D/g,'');return (t?+t:m(c*.01,1e4))*12};
 const won=v=>(v<0?'−':'')+(Math.abs(v)/1e4).toFixed(1)+'만 원';
 function draw(){
  const met=$('met').checked;
  $('amtv').textContent=Math.round(c/1e4)+'만 원';
  const r=base.map(([n,f])=>[n,f(c,met)]);
  if(met)r.push(['카드의정석2 + 와우카드',(m(c,1e5)*.15+W*.5+m(Math.max(0,c-1e5)*.035,35e3)+kb(Math.max(0,c-1e5)))*12-48e3]);
- r.sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,r[0][1]);
- $('bars').innerHTML=r.map(([n,v],i)=>`<div class="row${i?'':' top'}"><div><span>${n}</span><span class="n">${won(v)}</span></div><div class="tr"><i style="width:${Math.max(0,v/mx*100)}%"></i></div></div>`).join('');
+ r.sort((a,b)=>b[1]-a[1]);
+ const now=cur(),[n0,v0]=r[0],d0=v0-now,mx=Math.max(1,v0,now),pc=v=>Math.max(0,v/mx*100)+'%';
+ $('cur').placeholder=Math.round(now/12).toLocaleString()+'원';
+ $('sum').innerHTML=d0>=500?`<p>쿠팡 ${Math.round(c/1e4)}만 원을 <b>${n0}</b>로 쓰면 지금보다</p><b class="big">1년에 ${won(d0)} 더</b><p>한 달로는 약 ${(Math.round(d0/1200)*100).toLocaleString()}원입니다. 1년 혜택이 ${won(now)}에서 ${won(v0)}으로 늘어납니다.</p>`
+  :`<p>이 조건에서는 <b>지금 그대로</b>가 가장 좋습니다. 지금 1년 혜택은 ${won(now)}입니다.</p>`;
+ $('bars').innerHTML=r.map(([n,v],i)=>{const d=v-now,up=d>=500;return `<div class="row${i||!up?'':' top'}${up?'':' less'}"><div><span>${n} <small>연 ${won(v)}</small></span><span class="n">${up?'+'+won(d):d>-500?'지금과 같음':won(d)}</span></div><div class="tr"><i class="now" style="width:${pc(m(v,now))}"></i>${up?`<i style="width:${pc(d)}"></i>`:''}</div></div>`}).join('');
 }
 $('amt').addEventListener('input',e=>{c=e.target.value*1e4;draw()});
 for(const i of ['kb','met'])$(i).addEventListener('change',draw);
+$('cur').addEventListener('input',()=>{try{localStorage.cur=$('cur').value}catch{}draw()});
+try{$('cur').value=localStorage.cur||''}catch{}
 $('cp').addEventListener('click',async()=>{let t='복사됨';try{await navigator.clipboard.writeText($('qt').textContent)}catch{t='글을 길게 눌러 복사하세요'}$('cp').textContent=t});
 const D=n=>'https://gall.dcinside.com/board/view/?id=creditcard&no='+n;
 // [이름, 적립률, 안내 제목, [[항목,내용]…], [[출처,url]…], [[구분,내용,[[날짜,글번호]…]]…]]
