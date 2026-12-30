@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>쿠팡 카드 비교</title>
+<meta name="claude:search" content="쿠팡에서 쓰기 좋은 신용카드를 한 달 쿠팡 지출 기준으로 비교한 휴대폰용 페이지. 슬라이더로 월 사용액을 바꾸면 카드별 연간 순이익 막대가 다시 정렬된다. 카드별 조건, 고르는 순서, 카드사에 물어볼 질문과 출처를 담았다. 카드 혜택 계산기, 피킹률 비교표.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f4f9);--sub:light-dark(#33525f,#a5c6d2);--card:light-dark(#fff,#0d3342);--line:light-dark(#b5d5e0,#24505f);--bar:light-dark(#4d8ba1,#5b9db4);--hot:#ff2e7e;--hotink:light-dark(#b8004c,#ff86b3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+section{padding:32px max(5vw,18px)}section>*{max-width:760px;margin-inline:auto}
+h1{font-size:clamp(32px,8.6vw,48px);line-height:1.15;margin-block:0 12px;letter-spacing:-.02em}
+h2{font-size:25px;line-height:1.3;margin-block:0 14px}h3{font-size:18px;margin:0}
+p{margin-block:0 12px}b,.n{font-weight:700}.n{font-family:"Space Grotesk","IBM Plex Sans KR",sans-serif;white-space:nowrap}
+small,.sub{color:var(--sub);font-size:14px}a{color:inherit;text-underline-offset:3px}
+.white{background:var(--card)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.ctl{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px}.ctl .n{font-size:26px}
+input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin-block:0;display:block}
+.tog{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;line-height:1.4}
+.tog input{width:22px;height:22px;flex:none;accent-color:var(--hot)}
+#bars{margin-top:14px}.row{margin-bottom:13px}.row div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:3px}
+.tr{height:20px}.tr i{display:block;height:100%;min-width:3px;background:var(--bar);transition:width .25s}
+.top .tr i{background:var(--hot)}.top div:first-child{font-weight:700;font-size:18px}
+</style>
+<section>
+<h1>KB Pay를 매번 거치면 와우카드, 번거로우면 더쇼퍼</h1>
+<p>쿠팡에서 한 달에 약 58만 원을 쓰는 기준으로 비교했습니다. 막대는 연회비를 뺀 1년 순이익입니다.</p>
+<div class="ctl"><label for="amt">쿠팡 월 사용액</label><span class="n" id="amtv"></span></div>
+<input type="range" id="amt" min="10" max="120" step="1" value="58">
+<label class="tog"><input type="checkbox" id="kb" checked>와우카드는 KB Pay 앱을 거쳐 구매 (1.5% 추가, 종료일 모름)</label>
+<label class="tog"><input type="checkbox" id="met">쿠팡 밖에서도 새 카드로 월 50만 원 이상 쓴다</label>
+<div id="bars" aria-live="polite"></div>
+<small style="display:block">와우 월회비 7,890원 혜택은 확인된 카드만 포함. 더쇼퍼는 네이버페이 15만 원 포함.</small>
+</section>
+
+<style>
+.steps{list-style:none;padding:0;margin-block:0}.steps li{padding:16px 0;border-top:1px solid var(--line)}.steps h3{margin-bottom:4px}.steps p{margin:0}
+.q{background:var(--bg);padding:16px;margin-top:16px}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border:0;background:var(--hot);color:#1c000c;cursor:pointer}
+</style>
+<section class="white">
+<h2>이 순서로 고르세요</h2>
+<ol class="steps">
+<li><h3>매번 KB Pay를 거칠 수 있다면 와우카드</h3><p>카드 적립 3.5%에 경유 적립 1.5%를 더해 연 약 32만 8천 원입니다. 더쇼퍼와 금액은 거의 같지만 연회비가 2만 원이고 전월실적이 없습니다.</p></li>
+<li><h3>경유가 번거롭고 매달 50만 원을 넘긴다면 더쇼퍼</h3><p>쿠페이에 등록해 결제해도 5%가 적립됐다는 후기가 있고, 와우 월회비 30%로 보이는 적립 캡처도 있습니다. 연 약 32만 6천 원입니다. 쿠팡 지출만으로는 실적 여유가 8만 원 남짓이라, 덜 쓰는 달에는 다른 결제도 이 카드로 모아야 합니다.</p></li>
+<li><h3>와우카드 혜택이 줄면 다시 비교</h3><p>KB Pay 1.5%는 언제 끝날지 모르고, 카드 적립 3.5%는 2027년 4월 30일까지입니다. 경유 적립만 끝나면 연 약 22만 4천 원, 카드 적립만 기본 2%로 줄어도 약 22만 4천 원, 둘 다면 약 12만 원입니다. 이때 매달 50만 원을 넘긴다면 더쇼퍼가 앞섭니다.</p></li>
+<li><h3>쿠팡 밖 지출도 많다면 두 장</h3><p>카드의정석2 SHOPPER로 쿠팡 10만 원(주중)과 와우 월회비를 내고, 나머지는 KB Pay를 거쳐 와우카드로 결제하면 연 약 46만 7천 원입니다. 경유하지 않으면 약 38만 1천 원입니다. 카드의정석2의 실적 50만 원은 쿠팡 밖 지출로 채워야 합니다.</p></li>
+</ol>
+<div class="q"><p id="qt">더쇼퍼를 쿠팡에 등록해서 와우 월회비를 내면 30% 적립이 되는 게 맞나요? 쿠팡에서 쿠페이로 결제한 금액이 전월실적 50만 원과 네이버페이 15만 원 바우처 조건에 모두 포함되나요?</p><button id="cp" type="button">질문 복사</button></div>
+</section>
+
+<style>
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;margin-right:8px;background:var(--bar);color:#000}.tag.no{background:none;color:var(--ink);outline:1px solid var(--sub);outline-offset:-1px}
+.two{display:grid;gap:14px;padding-bottom:18px}.two>div{background:var(--card);padding:14px 16px}.two h4{margin:0 0 8px;font-size:16px}
+.rv{list-style:none;margin:0;padding:0;font-size:15px}.rv li{padding:10px 0;border-top:1px solid var(--line)}.rv li:first-child{border:0;padding-top:0}
+@media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
+.rv a{white-space:nowrap;display:inline-block;padding:6px 0;font-size:14px}
+details{border-top:1px solid var(--line)}summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:60px;cursor:pointer;list-style:none;padding:8px 0}summary::-webkit-details-marker{display:none}
+summary span{text-align:right;font-size:15px;color:var(--sub)}summary h3::after{content:" +";color:var(--hotink)}details[open] summary h3::after{content:" −"}
+.f{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px 10px;margin:0 0 10px;font-size:15px}.f dt{color:var(--sub)}.f dd{margin:0}
+.src{font-size:14px}.src a{display:inline-block;padding:8px 12px 8px 0}
+</style>
+<section>
+<h2>카드별 혜택: 카드사 안내와 실제 후기</h2>
+<p class="sub">후기는 디시 신용카드 갤러리의 글, 댓글, 캡처를 직접 읽고 정리했습니다. 익명 후기라 카드사의 공식 답변은 아닙니다.</p>
+<div id="cards"></div>
+</section>
+
+<section class="white">
+<h2>계산 기준과 미확인 사항</h2>
+<ul style="padding-left:1.2em;margin-block:0">
+<li>한 달 지출이 1년 내내 같고, 쿠팡 결제를 모두 그 카드로 한다고 가정했습니다.</li>
+<li>포인트, 쿠팡캐시, 할인을 모두 1원 = 1원으로 쳤습니다. 신규발급 캐시백은 뺐습니다.</li>
+<li>더쇼퍼는 우리카드 공식 상품 페이지를 찾지 못해 카드 정보 사이트 두 곳을 기준으로 했습니다. 현대 알파벳카드S도 연회비 1만 5천 원짜리는 카드 정보 사이트 기준입니다. 나머지는 카드사 안내를 직접 읽었습니다.</li>
+<li>실적은 매달 같은 금액을 쓴다고 보고 계산했습니다. 신규발급 직후의 실적 면제는 넣지 않았습니다. 할인받은 결제를 실적에서 빼는 카드는 그만큼 빼고 계산했습니다.</li>
+<li><b>미확인:</b> 쿠페이에 등록해 결제할 때의 혜택은 와우카드와 더쇼퍼를 뺀 모든 카드에서 확인이 필요합니다. 일부 카드는 간편결제로 분류되면 혜택에서 제외됩니다.</li>
+<li><b>거의 확인:</b> 더쇼퍼의 와우 월회비 30%는 2,367원 적립 캡처가 7,890원의 30%와 일치해 계산에 넣었습니다. 화면에 멤버십 이름은 나오지 않습니다. 적립되지 않으면 연 약 29만 8천 원입니다.</li>
+<li><b>미확인:</b> KB Pay 경유 적립의 종료일, 월 한도, 제외 상품은 모릅니다. 1.5%는 이용자에게 확인한 내용이고 KB 공식 안내로는 확인하지 못했습니다. 한도 없이 1년 내내 받는다고 계산했으니 실제 금액은 더 적을 수 있습니다.</li>
+<li>쿠페이 머니 1%와 월 1만 원 한도는 <a href="https://nomadlee.com/%EC%BF%A0%ED%8E%98%EC%9D%B4-%EB%A8%B8%EB%8B%88-%EC%A0%81%EB%A6%BD-%ED%98%9C%ED%83%9D-%EC%A0%9C%EB%8C%80%EB%A1%9C-%EB%B0%9B%EB%8A%94-%EC%8B%A4%EC%82%AC%EC%9A%A9-%EA%BF%80%ED%8C%81/">블로그 글</a> 기준이며 공식 확인은 못 했습니다.</li>
+</ul>
+<p class="sub" style="margin-top:16px;margin-bottom:0">2026년 12월 30일 조사. 금융 자문이 아닌 참고 자료이니, 신청 전에 카드사 상품설명서를 확인하세요.</p>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i),W=7890,m=Math.min;
+let c=58e4;
+const kb=x=>$('kb').checked?x*.015:0;
+const base=[
+["더쇼퍼",(c,met)=>{const ok=met||c+W>=5e5;return ok?(m(c*.05,5e4)+Math.max(0,c-1e6)*.01+W*.3)*12-5e4:c*.01*12-5e4}],
+["쿠팡 와우카드",c=>(m(c*.035,35e3)+kb(c))*12-2e4],
+["카드의정석2 SHOPPER",(c,met)=>{if(!met&&c+W<5e5)return -28e3;const t=c+W>=1e6?2:1;return (m(c*.1,1e4*t)+m(c*.05,5e3*t)+W*.5)*12-28e3}],
+["LOCA LIKIT Shop",(c,met)=>(met||c-22e3>=4e5?m((c+W)*.6,13e3):0)*12-1e4],
+["신한 Discount Plan+",(c,met)=>(met||c+W>=4e5?m(c*.1,c>=8e5?25e3:15e3)+W*.2:0)*12-5e4],
+["현대 알파벳카드S",(c,met)=>(met||c-1e5>=4e5?m(c*.1,c-2e5>=8e5?2e4:1e4):0)*12-15e3],
+["하나 MOVING LIFE",(c,met)=>(met||c-1e5>=5e5?m(c*.1,1e4)+W*.3:0)*12-2e4],
+["쿠페이 머니",c=>m(c*.01,1e4)*12]];
+const won=v=>(v<0?'−':'')+(Math.abs(v)/1e4).toFixed(1)+'만 원';
+function draw(){
+ const met=$('met').checked;
+ $('amtv').textContent=Math.round(c/1e4)+'만 원';
+ const r=base.map(([n,f])=>[n,f(c,met)]);
+ if(met)r.push(['카드의정석2 + 와우카드',(m(c,1e5)*.15+W*.5+m(Math.max(0,c-1e5)*.035,35e3)+kb(Math.max(0,c-1e5)))*12-48e3]);
+ r.sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,r[0][1]);
+ $('bars').innerHTML=r.map(([n,v],i)=>`<div class="row${i?'':' top'}"><div><span>${n}</span><span class="n">${won(v)}</span></div><div class="tr"><i style="width:${Math.max(0,v/mx*100)}%"></i></div></div>`).join('');
+}
+$('amt').addEventListener('input',e=>{c=e.target.value*1e4;draw()});
+for(const i of ['kb','met'])$(i).addEventListener('change',draw);
+$('cp').addEventListener('click',async()=>{let t='복사됨';try{await navigator.clipboard.writeText($('qt').textContent)}catch{t='글을 길게 눌러 복사하세요'}$('cp').textContent=t});
+const D=n=>'https://gall.dcinside.com/board/view/?id=creditcard&no='+n;
+// [이름, 적립률, 안내 제목, [[항목,내용]…], [[출처,url]…], [[구분,내용,[[날짜,글번호]…]]…]]
+const cards=[
+["우리 더쇼퍼","5%","카드 정보 사이트 안내",[["연회비","20만 원. 바우처로 네이버페이 15만 원 선택 가능 (첫해 50만 원, 다음 해부터 전년도 600만 원 사용 조건)"],["쿠팡","5%, 온라인몰 등 쇼핑 월 5만 점. 넘으면 1%"],["와우 월회비","30%, 쇼핑 멤버십 월 1만 점"],["쿠팡이츠","간편결제로 1만 원 이상 결제하면 3%"],["전월실적","50만 원. 발급 다음 달 말까지 면제. 적립받은 결제도 실적 인정"]],[["카드고릴라","https://www.card-gorilla.com/contents/detail/4370"],["decentcard","https://decentcard.com/woori-the-shopper-card-benefits/"]],[
+["캡처","쿠팡 결제 4건이 모두 5% 적립(예: 35,500원 → 1,775원). 글쓴이는 우리WON페이, 네이버페이, 쿠페이 등록 카드 모두 5%였다고 적었습니다.",[["10월 29일",627152],["11월 5일",628073]]],
+["캡처","쿠팡에서만 썼다는 이용자의 11월 화면: 이용액 577,756원, 쇼핑 5% 25,759원, 쇼핑 멤버십 30% 2,367원. 2,367원은 와우 월회비 7,890원의 30%와 같습니다. 이용액도 실적 50만 원을 채운 것으로 나옵니다.",[["11월 18일",629170]]],
+["캡처","쿠팡이츠는 엇갈립니다. 우리카드 일반결제로 낸 12,000원은 3%, 8,900원은 1%였고, 쿠팡에 등록한 카드로 바로 내면 1%였다는 후기가 두 건 있습니다.",[["12월 30일",632259],["11월 6일",628152],["10월 23일",626597]]],
+["경험담","연회비를 먼저 내고 50만 원을 쓰면 바우처를 신청할 수 있고, 네이버페이 15만 원은 이틀쯤 뒤 문자로 왔습니다. 연회비를 내기 전에는 신청이 뜨지 않았다고 합니다.",[["11월 13일",628790],["10월 31일",627356]]],
+["경험담","적립은 결제 2~3일 뒤 전표가 매입되면 들어왔습니다.",[["11월 14일",628882]]]]],
+["쿠팡 와우카드","3.5% + 1.5%","KB국민카드 안내",[["연회비","2만 원"],["쿠팡","3.5%, 월 3만 5천 원 (기본 2% + 프로모션 1.5%). 쿠팡이츠와 쿠팡플레이 포함"],["쿠팡 밖","1%, 월 1만 원. 카페, 편의점, 해외는 1% 추가"],["와우 월회비","별도 혜택 안내 없음"],["전월실적","없음"],["기간","프로모션은 2027년 4월 30일까지. 예고 없이 바뀔 수 있음"],["KB Pay 경유","1.5% 추가. 이용자에게 확인한 내용이며 이 안내에는 없음"]],[["KB의 생각","https://kbthink.com/life/card/coupang-wow-card.html"]],[
+["경험담","11월에 혜택이 줄었습니다. 쿠팡 4%가 3.5%로, 쿠팡 밖 1.2%가 1%로 내려갔다는 글과 댓글이 여럿입니다.",[["10월 26일",626827],["10월 28일",627047]]],
+["의견","실적 50만 원을 채울 수 있으면 더쇼퍼, 월 30만 원 정도만 쓰거나 쿠팡이츠를 자주 쓰면 와우카드가 낫다는 댓글이 달렸습니다.",[["12월 19일",631505]]],
+["후기 없음","KB Pay를 거쳐 1.5%를 더 받은 내역과 쿠팡 적립 캡처는 찾지 못했습니다.",[]]]],
+["카드의정석2 SHOPPER","10~15%","우리카드 안내",[["연회비","2만 8천 원"],["쿠팡","10%, 월 1만 원 (실적 100만 원부터 2만 원)"],["주중 추가","월~금 5% 더, 월 5천 원 (실적 100만 원부터 1만 원)"],["와우 월회비","50%, 월 5천 원"],["전월실적","50만 원"],["제외","가맹점명이 간편결제나 결제대행으로 찍히는 결제"]],[["우리카드","https://m.wooricard.com/ai-data/cardDetail_standard2Shopper.html"]],[
+["주의","이름이 비슷한 카드의정석2 SUPER(흔히 '카정슈')로 잘못 알고 이 카드를 발급받은 사례가 있습니다. 신청할 때 SHOPPER인지 확인하세요.",[["11월 6일",628229]]],
+["후기 없음","쿠팡 할인을 실제로 받은 내역은 찾지 못했습니다.",[]]]],
+["LOCA LIKIT Shop","60%","롯데카드 안내",[["연회비","1만 원"],["쿠팡","60%"],["와우 월회비","60%"],["월 한도","모든 혜택을 합쳐 1만 3천 원"],["전월실적","40만 원. 발급 다음 달 말까지 면제"],["제외","할인받은 결제는 전체 금액이 실적에서 빠짐"]],[["롯데카드","https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13955-A13955"]],[
+["후기 없음","이 카드의 쿠팡 후기는 찾지 못했습니다. 갤러리의 라이킷 글은 대부분 LOCA LIKIT 1.2나 1.5 같은 다른 카드 이야기입니다.",[]]]],
+["신한 Discount Plan+","10%","신한카드 안내",[["연회비","5만 원"],["쿠팡","10%, 월 1만 5천 원 (실적 80만 원부터 2만 5천 원)"],["횟수","하루 1회, 월 5회, 한 번에 5만 원까지만 할인. 매월 1일 첫 할인은 20%"],["와우 월회비","20%, 공식 홈페이지 정기결제만"],["쿠팡이츠","쇼핑 할인은 제외. 저녁 6~10시 배달앱 10%는 가능"],["전월실적","40만 원"],["제외","가맹점명이 간편결제나 결제대행으로 찍히는 결제"]],[["신한카드","https://www.shinhancard.com/pconts/html/card/apply/credit/1232390_2207.html"]],[
+["경험담","할인받은 결제도 실적에 들어가고, 실적 40만 원으로 월 2만 5천 원을 챙기기 쉽다는 평이 있습니다. 쿠팡·네이버 1만 5천 원, 편의점·식당 5천 원, 통신비·쿠팡 월회비 5천 원으로 나눠 쓴 예입니다.",[["11월 14일",628856]]],
+["의견","한 번에 할인되는 금액이 작고 하루 1회로 묶여 불편하다는 글에 비슷한 불만 댓글이 여럿 달렸습니다.",[["10월 19일",626271]]]]],
+["현대 알파벳카드S","10%","현대카드 안내",[["연회비","1만 5천 원 (카드 정보 사이트 기준). 현대카드 사이트에서 확인한 S BOLD는 5만 원이고 쇼핑 5만 원 보너스 할인이 붙음"],["쿠팡","10%, 월 1만 원 (실적 80만 원부터 2만 원, 120만 원부터 3만 5천 원). 쿠팡이츠 제외"],["와우 월회비","혜택 안내 없음"],["전월실적","40만 원. 할인받은 결제는 전체 금액이 빠짐"],["제외","가맹점명이 간편결제나 결제대행으로 찍히는 결제"]],[["현대카드 S BOLD","https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ALS"],["혜택창고","https://benefitshub.co.kr/%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C-%EC%95%8C%ED%8C%8C%EB%B2%B3%EC%B9%B4%EB%93%9Cs-%ED%98%9C%ED%83%9D/"]],[
+["후기 없음","S 카드 후기는 찾지 못했습니다. 갤러리의 알파벳카드 글은 T 카드나 발급 캐시백 이야기가 많습니다.",[]]]],
+["하나 MOVING LIFE","10~20%","하나카드 안내",[["연회비","2만 원"],["쿠팡","10%, 3일 연속 쓰면 20%. 월 1만 하나머니"],["와우 월회비","30%, 월 1만 하나머니"],["전월실적","50만 원. 발급 다음 달 말까지 면제"],["제외","LIFE 모드에서 적립받은 결제는 전체 금액이 실적에서 빠짐. 가맹점명이 간편결제로 찍히는 결제도 제외"]],[["하나카드","https://m.hanacard.co.kr/MKCDCM1010M.web?CD_PD_SEQ=19258"]],[
+["캡처","한 이용자는 11월에 812,043원을 쓰고 47,229원을 적립받았습니다. 실적으로 인정된 금액은 514,690원뿐입니다. 쿠팡만 쓴 결과가 아니라 여러 모드를 바꿔 쓴 결과입니다.",[["11월 27일",629870]]],
+["캡처","다른 이용자의 11월 적립은 82,110원입니다. 약 100만 원을 썼고, 실적이 면제되는 첫 달이라 높게 나왔다고 적었습니다.",[["11월 30일",630008]]],
+["경험담","2배 적립은 모드나 온·오프라인 구분 없이 매일 1원 이상 결제하면 유지되고, 달이 바뀌어도 이어진다고 합니다.",[["11월 3일",627862],["10월 29일",627180]]],
+["의견","매일 결제하고 모드를 바꾸는 것이 번거롭고 앱이 느리다는 불만이 많습니다.",[["11월 4일",627986],["11월 18일",629175]]]]]];
+$('cards').innerHTML=cards.map(([n,r,t,f,src,rv],i)=>`<details${i<2?' open':''}><summary><h3>${n}</h3><span class="n">${r}</span></summary><div class="two"><div><h4>${t}</h4><dl class="f">${f.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><div class="src">출처 ${src.map(([a,u])=>`<a href="${u}">${a}</a>`).join('')}</div></div><div><h4>디시 실제 후기</h4><ul class="rv">${rv.map(([k,x,l])=>`<li><span class="tag${k=='캡처'||k=='경험담'?'':' no'}">${k}</span>${x} ${l.map(([d,no])=>`<a href="${D(no)}">${d} 글</a>`).join(' ')}</li>`).join('')}</ul></div></div></details>`).join('');
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({c,kb:$('kb').checked,met:$('met').checked}));
+const start=d=>{if(d&&d.c){c=d.c;$('amt').value=Math.round(c/1e4);$('kb').checked=d.kb!==false;$('met').checked=d.met}draw()};
+draw();h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+</body></html>
