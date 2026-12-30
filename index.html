@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>쿠팡 카드 비교</title>
-<meta name="claude:search" content="쿠팡에서 쓰기 좋은 신용카드를 한 달 쿠팡 지출 기준으로 비교한 휴대폰용 페이지. 슬라이더로 월 사용액을 바꾸면 카드별 연간 순이익 막대가 다시 정렬된다. 카드별 조건, 고르는 순서, 카드사에 물어볼 질문과 출처를 담았다. 카드 혜택 계산기, 피킹률 비교표.">
+<meta name="claude:search" content="쿠팡에서 쓰기 좋은 신용카드를 한 달 쿠팡 지출 기준으로 비교한 휴대폰용 페이지. 슬라이더로 월 사용액을 바꾸면 카드별 한 달 순혜택 막대가 다시 정렬된다. 카드별 조건, 고르는 순서, 카드사에 물어볼 질문과 출처를 담았다. 카드 혜택 계산기, 피킹률 비교표.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f4f9);--sub:light-dark(#33525f,#a5c6d2);--card:light-dark(#fff,#0d3342);--line:light-dark(#b5d5e0,#24505f);--bar:light-dark(#4d8ba1,#5b9db4);--now:light-dark(#9fb4bd,#5a7079);--hot:#ff2e7e;--hotink:light-dark(#b8004c,#ff86b3)}
@@ -37,7 +37,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin-block:0;
 </style>
 <section>
 <h1>KB Pay를 매번 거치면 와우카드, 번거로우면 더쇼퍼</h1>
-<p>쿠팡에서 한 달에 약 58만 원을 쓰는 기준으로 비교했습니다. 지금 받는 혜택보다 1년에 얼마를 더 받는지 보여 줍니다. 연회비는 모두 뺀 금액입니다.</p>
+<p>쿠팡에서 한 달에 약 58만 원을 쓰는 기준으로 비교했습니다. 지금 받는 혜택보다 한 달에 얼마를 더 받는지 보여 줍니다. 연회비는 12개월로 나눠 뺐습니다.</p>
 <div class="ctl"><label for="amt">쿠팡 월 사용액</label><span class="n" id="amtv"></span></div>
 <input type="range" id="amt" min="10" max="120" step="1" value="58">
 <label class="tog"><input type="checkbox" id="kb" checked>와우카드는 KB Pay 앱을 거쳐 구매 (1.5% 추가, 종료일 모름)</label>
@@ -46,7 +46,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin-block:0;
 <div class="sum" id="sum" aria-live="polite"></div>
 <div class="key"><span style="--k:var(--now)">지금 받는 만큼</span><span style="--k:var(--hot)">더 받는 금액</span></div>
 <div id="bars"></div>
-<small style="display:block">와우 월회비 7,890원 혜택은 확인된 카드만 포함. 더쇼퍼는 네이버페이 15만 원 포함.</small>
+<small style="display:block">와우 월회비 7,890원 혜택은 확인된 카드만 포함. 더쇼퍼는 1년에 한 번 받는 네이버페이 15만 원을 12개월로 나눠 포함.</small>
 </section>
 
 <style>
@@ -57,10 +57,10 @@ button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border:0;ba
 <section class="white">
 <h2>이 순서로 고르세요</h2>
 <ol class="steps">
-<li><h3>매번 KB Pay를 거칠 수 있다면 와우카드</h3><p>카드 적립 3.5%에 경유 적립 1.5%를 더해 연 약 32만 8천 원입니다. 더쇼퍼와 금액은 거의 같지만 연회비가 2만 원이고 전월실적이 없습니다.</p></li>
-<li><h3>경유가 번거롭고 매달 50만 원을 넘긴다면 더쇼퍼</h3><p>쿠페이에 등록해 결제해도 5%가 적립됐다는 후기가 있고, 와우 월회비 30%로 보이는 적립 캡처도 있습니다. 연 약 32만 6천 원입니다. 쿠팡 지출만으로는 실적 여유가 8만 원 남짓이라, 덜 쓰는 달에는 다른 결제도 이 카드로 모아야 합니다.</p></li>
-<li><h3>와우카드 혜택이 줄면 다시 비교</h3><p>KB Pay 1.5%는 언제 끝날지 모르고, 카드 적립 3.5%는 2027년 4월 30일까지입니다. 경유 적립만 끝나면 연 약 22만 4천 원, 카드 적립만 기본 2%로 줄어도 약 22만 4천 원, 둘 다면 약 12만 원입니다. 이때 매달 50만 원을 넘긴다면 더쇼퍼가 앞섭니다.</p></li>
-<li><h3>쿠팡 밖 지출도 많다면 두 장</h3><p>카드의정석2 SHOPPER로 쿠팡 10만 원(주중)과 와우 월회비를 내고, 나머지는 KB Pay를 거쳐 와우카드로 결제하면 연 약 46만 7천 원입니다. 경유하지 않으면 약 38만 1천 원입니다. 카드의정석2의 실적 50만 원은 쿠팡 밖 지출로 채워야 합니다.</p></li>
+<li><h3>매번 KB Pay를 거칠 수 있다면 와우카드</h3><p>카드 적립 3.5%에 경유 적립 1.5%를 더해 한 달 약 27,300원입니다. 더쇼퍼와 금액은 거의 같지만 연회비가 2만 원이고 전월실적이 없습니다.</p></li>
+<li><h3>경유가 번거롭고 매달 50만 원을 넘긴다면 더쇼퍼</h3><p>쿠페이에 등록해 결제해도 5%가 적립됐다는 후기가 있고, 와우 월회비 30%로 보이는 적립 캡처도 있습니다. 한 달 약 27,200원입니다. 쿠팡 지출만으로는 실적 여유가 8만 원 남짓이라, 덜 쓰는 달에는 다른 결제도 이 카드로 모아야 합니다.</p></li>
+<li><h3>와우카드 혜택이 줄면 다시 비교</h3><p>KB Pay 1.5%는 언제 끝날지 모르고, 카드 적립 3.5%는 2027년 4월 30일까지입니다. 경유 적립만 끝나면 한 달 약 18,600원, 카드 적립만 기본 2%로 줄어도 약 18,600원, 둘 다면 약 9,900원입니다. 이때 매달 50만 원을 넘긴다면 더쇼퍼가 앞섭니다.</p></li>
+<li><h3>쿠팡 밖 지출도 많다면 두 장</h3><p>카드의정석2 SHOPPER로 쿠팡 10만 원(주중)과 와우 월회비를 내고, 나머지는 KB Pay를 거쳐 와우카드로 결제하면 한 달 약 38,900원입니다. 경유하지 않으면 약 31,700원입니다. 카드의정석2의 실적 50만 원은 쿠팡 밖 지출로 채워야 합니다.</p></li>
 </ol>
 <div class="q"><p id="qt">더쇼퍼를 쿠팡에 등록해서 와우 월회비를 내면 30% 적립이 되는 게 맞나요? 쿠팡에서 쿠페이로 결제한 금액이 전월실적 50만 원과 네이버페이 15만 원 바우처 조건에 모두 포함되나요?</p><button id="cp" type="button">질문 복사</button></div>
 </section>
@@ -91,7 +91,7 @@ summary span{text-align:right;font-size:15px;color:var(--sub)}summary h3::after{
 <li>더쇼퍼는 우리카드 공식 상품 페이지를 찾지 못해 카드 정보 사이트 두 곳을 기준으로 했습니다. 현대 알파벳카드S도 연회비 1만 5천 원짜리는 카드 정보 사이트 기준입니다. 나머지는 카드사 안내를 직접 읽었습니다.</li>
 <li>실적은 매달 같은 금액을 쓴다고 보고 계산했습니다. 신규발급 직후의 실적 면제는 넣지 않았습니다. 할인받은 결제를 실적에서 빼는 카드는 그만큼 빼고 계산했습니다.</li>
 <li><b>미확인:</b> 쿠페이에 등록해 결제할 때의 혜택은 와우카드와 더쇼퍼를 뺀 모든 카드에서 확인이 필요합니다. 일부 카드는 간편결제로 분류되면 혜택에서 제외됩니다.</li>
-<li><b>거의 확인:</b> 더쇼퍼의 와우 월회비 30%는 2,367원 적립 캡처가 7,890원의 30%와 일치해 계산에 넣었습니다. 화면에 멤버십 이름은 나오지 않습니다. 적립되지 않으면 연 약 29만 8천 원입니다.</li>
+<li><b>거의 확인:</b> 더쇼퍼의 와우 월회비 30%는 2,367원 적립 캡처가 7,890원의 30%와 일치해 계산에 넣었습니다. 화면에 멤버십 이름은 나오지 않습니다. 적립되지 않으면 한 달 약 24,800원입니다.</li>
 <li><b>미확인:</b> KB Pay 경유 적립의 종료일, 월 한도, 제외 상품은 모릅니다. 1.5%는 이용자에게 확인한 내용이고 KB 공식 안내로는 확인하지 못했습니다. 한도 없이 1년 내내 받는다고 계산했으니 실제 금액은 더 적을 수 있습니다.</li>
 <li>쿠페이 머니 1%와 월 1만 원 한도는 <a href="https://nomadlee.com/%EC%BF%A0%ED%8E%98%EC%9D%B4-%EB%A8%B8%EB%8B%88-%EC%A0%81%EB%A6%BD-%ED%98%9C%ED%83%9D-%EC%A0%9C%EB%8C%80%EB%A1%9C-%EB%B0%9B%EB%8A%94-%EC%8B%A4%EC%82%AC%EC%9A%A9-%EA%BF%80%ED%8C%81/">블로그 글</a> 기준이며 공식 확인은 못 했습니다.</li>
 </ul>
@@ -112,19 +112,20 @@ const base=[
 ["현대 알파벳카드S",(c,met)=>(met||c-1e5>=4e5?m(c*.1,c-2e5>=8e5?2e4:1e4):0)*12-15e3],
 ["하나 MOVING LIFE",(c,met)=>(met||c-1e5>=5e5?m(c*.1,1e4)+W*.3:0)*12-2e4],
 ["쿠페이 머니",c=>m(c*.01,1e4)*12]];
-const cur=()=>{const t=$('cur').value.replace(/\D/g,'');return (t?+t:m(c*.01,1e4))*12};
-const won=v=>(v<0?'−':'')+(Math.abs(v)/1e4).toFixed(1)+'만 원';
+const cur=()=>{const t=$('cur').value.replace(/\D/g,'');return (t?+t:m(c*.01,1e4))};
+const won=v=>(v<0?'−':'')+Math.abs(v).toLocaleString()+'원';
 function draw(){
  const met=$('met').checked;
  $('amtv').textContent=Math.round(c/1e4)+'만 원';
  const r=base.map(([n,f])=>[n,f(c,met)]);
  if(met)r.push(['카드의정석2 + 와우카드',(m(c,1e5)*.15+W*.5+m(Math.max(0,c-1e5)*.035,35e3)+kb(Math.max(0,c-1e5)))*12-48e3]);
+ for(const x of r)x[1]=Math.round(x[1]/1200)*100;
  r.sort((a,b)=>b[1]-a[1]);
- const now=cur(),[n0,v0]=r[0],d0=v0-now,mx=Math.max(1,v0,now),pc=v=>Math.max(0,v/mx*100)+'%';
- $('cur').placeholder=Math.round(now/12).toLocaleString()+'원';
- $('sum').innerHTML=d0>=500?`<p>쿠팡 ${Math.round(c/1e4)}만 원을 <b>${n0}</b>로 쓰면 지금보다</p><b class="big">1년에 ${won(d0)} 더</b><p>한 달로는 약 ${(Math.round(d0/1200)*100).toLocaleString()}원입니다. 1년 혜택이 ${won(now)}에서 ${won(v0)}으로 늘어납니다.</p>`
-  :`<p>이 조건에서는 <b>지금 그대로</b>가 가장 좋습니다. 지금 1년 혜택은 ${won(now)}입니다.</p>`;
- $('bars').innerHTML=r.map(([n,v],i)=>{const d=v-now,up=d>=500;return `<div class="row${i||!up?'':' top'}${up?'':' less'}"><div><span>${n} <small>연 ${won(v)}</small></span><span class="n">${up?'+'+won(d):d>-500?'지금과 같음':won(d)}</span></div><div class="tr"><i class="now" style="width:${pc(m(v,now))}"></i>${up?`<i style="width:${pc(d)}"></i>`:''}</div></div>`}).join('');
+ const now=Math.round(cur()),[n0,v0]=r[0],d0=v0-now,mx=Math.max(1,v0,now),pc=v=>Math.max(0,v/mx*100)+'%';
+ $('cur').placeholder=won(Math.round(now));
+ $('sum').innerHTML=d0>=50?`<p>쿠팡 ${Math.round(c/1e4)}만 원을 <b>${n0}</b>로 쓰면 지금보다</p><b class="big">한 달에 ${won(d0)} 더</b><p>한 달 혜택이 ${won(now)}에서 ${won(v0)}으로 늘어납니다.</p>`
+  :`<p>이 조건에서는 <b>지금 그대로</b>가 가장 좋습니다. 지금 한 달 혜택은 ${won(now)}입니다.</p>`;
+ $('bars').innerHTML=r.map(([n,v],i)=>{const d=v-now,up=d>=50;return `<div class="row${i||!up?'':' top'}${up?'':' less'}"><div><span>${n} <small>월 ${won(v)}</small></span><span class="n">${up?'+'+won(d):d>-50?'지금과 같음':won(d)}</span></div><div class="tr"><i class="now" style="width:${pc(m(v,now))}"></i>${up?`<i style="width:${pc(d)}"></i>`:''}</div></div>`}).join('');
 }
 $('amt').addEventListener('input',e=>{c=e.target.value*1e4;draw()});
 for(const i of ['kb','met'])$(i).addEventListener('change',draw);
